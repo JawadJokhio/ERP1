@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: 79 70 229;
+  --secondary: 100 116 139;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  @apply bg-gradient-to-br from-slate-50 to-slate-100 text-slate-900 dark:from-slate-900 dark:to-slate-800 dark:text-slate-100;
+}
+
+/* Hide browser caret in non-form text elements (caret browsing or accidental focus) */
+body *:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+  caret-color: transparent !important;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-100 outline-none transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md focus:outline-none;
+  }
+  
+  .glass-panel {
+    @apply bg-slate-50/90 backdrop-blur-sm border border-slate-200/70 rounded-3xl shadow-2xl shadow-indigo-500/10 dark:bg-slate-800/80 dark:border-slate-700/50;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-2 rounded-lg border border-slate-200 focus:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50 outline-none transition-all dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100 dark:focus-visible:ring-indigo-900;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors dark:bg-slate-600 dark:hover:bg-slate-500;
+}
